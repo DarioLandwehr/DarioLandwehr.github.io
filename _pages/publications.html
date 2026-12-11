@@ -3,6 +3,7 @@ layout: archive
 title: "Research"
 permalink: /research/
 author_profile: true
+hide_title: true
 ---
 
 <!DOCTYPE html>
@@ -11,6 +12,17 @@ author_profile: true
   <meta charset="UTF-8">
   <title>Publications List</title>
   <style>
+    .section-heading {
+      margin-top: 1em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.3em;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section-heading + .publication {
+      margin-top: 0.5em;
+    }
+
     .publication {
       margin: 1em 0;
       padding-bottom: 2em;
@@ -72,6 +84,8 @@ author_profile: true
 </head>
 <body>
 
+  <h1 class="page__title section-heading">Peer-Reviewed Articles</h1>
+
   <div class="publication">
     <div class="title">Höhne, B., Bouju, A., & <b>Landwehr, D.</b> (2024). Supporting Diversity on Party Lists: Attitudes of German Party Gatekeepers Towards Enhancing Immigrant Representation. <i>Representation</i>, <i>60(3)</i>, 395-414.</div>
     <div class="toggle-row" onclick="toggleAbstract(this)">
@@ -86,19 +100,31 @@ author_profile: true
     </div>
   </div>
 
+  <h1 class="page__title section-heading">Work in Progress</h1>
+
+  <div class="publication">
+    <div class="title"><b>Landwehr, D.</b>, Nahrgang, M., Nagel, S., Weidmann, N. B., & Roberts, M. E. Public Announcements Provide Limited Transparency about Content Moderation on Social Media.</div>
+    <div class="toggle-row" onclick="toggleAbstract(this)">
+      <span class="arrow">&#9654;</span>
+      <span>Abstract</span>
+    </div>
+    <div class="abstract">
+      Social media platforms define the boundaries of online speech through content moderation, the mechanisms of which are largely opaque. Still, there are two ways in which platforms publicly announce changes to these mechanisms: (i) they update their community guidelines, and (ii) they issue press releases about content moderation. However, whether these public announcements are reflected in actual content moderation behavior remains unclear. We study this question using data on over 1.2 billion moderation decisions from the DSA Transparency Database&mdash;a new comprehensive, decision-level dataset of content moderation decisions in the EU&mdash;and focusing on Facebook, Instagram, and TikTok. We show that moderation volume changes in line with the timing and direction of press releases, while there is no such evidence for updates to community guidelines. Surprisingly, fewer than 16 percent of the most drastic shifts in content moderation volume follow public announcements, indicating that most changes in content moderation volume are due to reasons other than those that are publicly announced. These findings suggest that despite many efforts, platform transparency around particular aspects of content moderation is still limited and uneven.
+    </div>
+  </div>
+
   <script>
     function toggleAbstract(row) {
       const abstract = row.nextElementSibling;
-      const paperLink = abstract.nextElementSibling;
+      const next = abstract.nextElementSibling;
+      const paperLink = next && next.classList.contains('paper-link') ? next : null;
       const arrow = row.querySelector('.arrow');
   
       abstract.classList.toggle('show');
       arrow.classList.toggle('open');
   
-      if (abstract.classList.contains('show')) {
-        paperLink.classList.add('show');
-      } else {
-        paperLink.classList.remove('show');
+      if (paperLink) {
+        paperLink.classList.toggle('show', abstract.classList.contains('show'));
       }
     }
   </script>
